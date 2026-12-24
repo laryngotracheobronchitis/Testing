@@ -4726,7 +4726,15 @@ end
 for cI=#cm,1,-1 do
     xpcall(
     function()
-    local cJ=cm[cI]cJ.Circle.Size=Vector3.new(0.2,cJ.RangeX*2,cJ.RangeZ*2)cJ.Circle.CFrame=CFrame.new(cJ.Object.Position.X,cJ.Object.Position.Y+0.2,cJ.Object.Position.Z)*CFrame.Angles(0,0,math.rad(90))
+    local cJ=cm[cI]
+    if not cJ.Circle or not cJ.Circle.Parent or not cJ.Object then
+        if cJ.Circle then
+            pcall(
+            function()cJ.Circle:Destroy()
+            end)
+        end table.remove(cm,cI)
+        return
+    end cJ.Circle.Size=Vector3.new(0.2,cJ.RangeX*2,cJ.RangeZ*2)cJ.Circle.CFrame=CFrame.new(cJ.Object.Position.X,cJ.Object.Position.Y+0.2,cJ.Object.Position.Z)*CFrame.Angles(0,0,math.rad(90))
     end,
     function(cJ)bf('error in range esp:',tostring(cJ))
     end)
@@ -6359,6 +6367,15 @@ function GetSelectedGhostAnims()
         end
     end
     return cZ
+end local
+function trackAnimConn(cA,cB,cC)
+    local cD=cB:Connect(cC)ce.Disconnectables[#ce.Disconnectables+1]=cD
+    ce.Disconnectables[#ce.Disconnectables+1]=cA.Destroying:Once(
+    function()pcall(
+    function()cD:Disconnect()
+    end)
+    end)
+    return cD
 end TrackAnimations=(
 function(c_,c0)
 local c1=c_ and c_:WaitForChild('HumanoidRootPart',7)
@@ -6378,7 +6395,7 @@ if c5==''then
     c5=nil
 end
 local c6,c7,c8=ce:GetConfig(c_),ce:GetSkinConfig(c_),require(Q[c_.Parent.Name][c_.Name].Behavior)
-local c9=c6 ce.Disconnectables[#ce.Disconnectables+1]=c3.AnimationPlayed:Connect(
+local c9=c6 trackAnimConn(c_,c3.AnimationPlayed,
 function(da)
 local db=ce.Metas.AttackIdToName[da.Animation.AnimationId]task.spawn(
 function()
@@ -9165,6 +9182,46 @@ else
         end
     end
 end
+end)
+task.spawn(
+function()
+    while not v do
+        a4(10)
+        if v then
+            return
+        end xpcall(
+        function()
+            for sweepI=#ce.Disconnectables,1,-1 do
+                local sweepC=ce.Disconnectables[sweepI]local sweepOK,sweepAlive=pcall(
+                function()return sweepC~=nil and sweepC.Connected==true
+                end)
+                if not(sweepOK and sweepAlive)then
+                    table.remove(ce.Disconnectables,sweepI)
+                end
+            end
+            for sweepI=#bt,1,-1 do
+                local sweepC=bt[sweepI]local sweepOK,sweepAlive=pcall(
+                function()return sweepC~=nil and sweepC.Connected==true
+                end)
+                if not(sweepOK and sweepAlive)then
+                    table.remove(bt,sweepI)
+                end
+            end
+            local sweepTables={ce.EspAppliedToGenerators,ce.EspAppliedToItems,ce.EspAppliedToGingerbread,ce.EspAppliedToTaphDebris,ce.EspAppliedToBuildermanDebris,ce.EspAppliedToDoeDebris,ce.EspAppliedToVeeDebris,ce.EspAppliedToAzureDebris,ce.EspAppliedToGearsDebris,ce.EspAppliedToKillers,ce.EspAppliedToSurvivors}
+            for sweepT=1,#sweepTables do
+                local sweepTab=sweepTables[sweepT]
+                if sweepTab then
+                    for sweepK in pairs(sweepTab)do
+                        if typeof(sweepK)=='Instance'and sweepK.Parent==nil then
+                            sweepTab[sweepK]=nil
+                        end
+                    end
+                end
+            end
+        end,
+        function(sweepErr)bf('leak sweeper error:',tostring(sweepErr))
+        end)
+    end
 end)
 function cfgmanager()
     if not isfile(CFG_AUTOLOAD)then
