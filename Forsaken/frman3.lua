@@ -2298,7 +2298,7 @@ THIS IS NOT THE SCRIPTS FAULT]],Duration=15})
 			local function er(es,et)for eu,ev in ipairs(es)do ev.Color=et end end
 			local function es(et,eu,ev)for ew=1,#et.cone do et.cone[ew].Transparency=eu end et.circle[1].Transparency=ev end
 
-			local autoBlockToggle=ch.AutoBlock:AddToggle('AutoBlockToggle',bY('AutoBlockToggle',{Text='Auto block',[n]=function(et)
+			ch.AutoBlock:AddToggle('AutoBlockToggle',bY('AutoBlockToggle',{Text='Auto block',[n]=function(et)
 				if et then
 					cM.add('AutoBlockHitbox',function(eu,ev)
 						a(function()
@@ -2340,7 +2340,7 @@ THIS IS NOT THE SCRIPTS FAULT]],Duration=15})
 				else cM.disconnect'AutoBlockHitbox'ek()dP.Transparency=1 end
 			end}))
 			if not bF and ad.KeyboardEnabled then
-				autoBlockToggle:AddKeyPicker('AutoBlockKeybind',b0('AutoBlockKeybind',{Mode='Press',Default='V',Text='Auto block (Guest)',[n]=function()
+				ch.AutoBlock:AddLabel'Auto block keybind':AddKeyPicker('AutoBlockKeybind',b0('AutoBlockKeybind',{Mode='Press',Default='V',Text='Auto block (Guest)',[n]=function()
 					if bF or not ad.KeyboardEnabled then return end
 					local t=b5.AutoBlockToggle
 					bV.Call(t,'SetValue',not t.Value)
@@ -3325,7 +3325,8 @@ THIS IS NOT THE SCRIPTS FAULT]],Duration=15})
 		local function EnsureDefaultResetConfig()
 			local defaultFolder=CUSTOM_CONFIG_FOLDER..'/settings'
 			local defaultPath=defaultFolder..'/Default.json'
-			if not isfile(defaultPath)then
+			local versionMarker=defaultFolder..'/.v1_1'
+			if not isfile(defaultPath)or not isfile(versionMarker)then
 				if not isfolder(CUSTOM_CONFIG_FOLDER)then makefolder(CUSTOM_CONFIG_FOLDER)end
 				if not isfolder(defaultFolder)then makefolder(defaultFolder)end
 				local prevActive=bV.ActiveConfig
@@ -3341,6 +3342,7 @@ THIS IS NOT THE SCRIPTS FAULT]],Duration=15})
 								if obj.type=='Toggle'then obj.value=false end
 							end
 							writefile(defaultPath,Y:JSONEncode(decoded))
+							writefile(versionMarker,'1.1')
 						end
 					end)
 				end
