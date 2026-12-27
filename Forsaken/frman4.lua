@@ -2102,7 +2102,7 @@ THIS IS NOT THE SCRIPTS FAULT]],Duration=15})
 						local ea=d:GetServerTimeNow()
 						d5=d5 or ea
 						local eb=d6:GetAttribute'LastStunTime'
-						local ec=eb and((6+d1())-(ea-d5))
+						local ec=eb and((8+d1())-(ea-d5))
 						if ec and ec<=0 then d5=nil else d9=' <font color="rgb(255,255,0)">[IMMUNE'..(ec and ec>0 and string.format(' %.1fs',ec)or'')..']</font>'end
 					else d5=nil end
 					if not b5.EspStunImmunity.Value then d9=''end
